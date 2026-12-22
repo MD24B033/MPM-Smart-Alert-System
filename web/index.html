@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MPM · Trajectory lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f5;color:#152f40;font:15px system-ui}header{background:#102d3b;color:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px}header b{color:#62e0cc;letter-spacing:2px}main{max-width:1180px;margin:auto;padding:24px}h1{font-size:32px;letter-spacing:-1px;margin:4px 0 18px}small,label{font-size:13px;color:#49616e}section,button,select{background:white;border:1px solid #d6e1e3;border-radius:12px;padding:16px}button,select{font:inherit;color:inherit;cursor:pointer;padding:10px}select{display:block;margin-top:5px;width:100%}.row{display:flex;align-items:center;flex-wrap:wrap;gap:12px}label{flex:1;min-width:145px}#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}#cards button{text-align:left;padding:17px}strong{font-size:30px}button.active{border-color:#007b73;box-shadow:inset 0 3px #007b73;background:#f6fffd}#play{background:#00766d;color:white;min-width:90px}svg{width:100%;display:block}input{flex:1;min-width:100px;accent-color:#00766d}aside{background:#e1efed;padding:16px;border-radius:10px;margin:12px 0;line-height:1.6}h3{margin:0 auto 0 0}footer{font-size:13px;line-height:1.6;color:#486270} @media(max-width:730px){#cards{grid-template-columns:1fr 1fr}main{padding:12px}strong{font-size:23px}header{font-size:12px}.plot{overflow:auto}svg{min-width:580px}}
+</style>
+<header><div><b>MPM</b>　 /　 Trajectory lab</div><span>Synthetic replay only · Not for patient care</span></header>
+<main>
+<div class="row"><a href="monitor.html" style="background:#00766d;color:white;padding:10px 14px;border-radius:10px;text-decoration:none">Live monitor</a><button id="simTab">Simulator</button><button id="icuTab">ICU recordings</button><a href="forecasts.html">Five-minute forecasts</a></div><br>
+<div id="simView"><small>ICU RESEARCH SIMULATOR</small><h1>Patient trajectory</h1>
+<section class="row">
+<label>Patient<select id="patient"></select></label>
+<label>Clinical context<select id="context"></select></label>
+<label>Scenario<select id="scenario"></select></label>
+<label>Reference<select id="mode"><option>Personalized</option><option>Population</option></select></label>
+</section>
+<div id="cards"></div>
+<section><div class="row"><h3 id="title"></h3><b style="color:#007b73">━ Observed</b><span style="color:#7951ad">┄ Forecast</span><span>··· Reference</span></div>
+<div class="plot"><svg viewBox="0 0 940 235" role="img" aria-label="Observed measurements and predictions by minute"></svg></div>
+<div class="row"><button id="play">▶ Play</button><button id="reset">Restart</button><input aria-label="Replay minute" type="range" min="20" max="180" value="112" id="time"><b id="clock"></b></div>
+<aside id="summary"></aside>
+<div class="row"><small id="note"></small><button id="export">Export replay CSV</button></div>
+</section>
+<footer><p>Select a measurement to inspect its history. The forecast uses the prior ten minutes. The personalized reference uses the first 20 minutes and a learned context curve. Missing observations leave gaps.</p>
+<p>The deviation score is the largest scaled difference across available signals, using both the forecast and the reference. The research flag uses a score of 3. Neither the score nor the flag estimates clinical danger. No alarms are connected or silenced.</p></footer>
+</div>
+<div id="icuView" hidden><small>OFFLINE RECORDING VIEWER</small><h1>ICU recordings</h1>
+<section><p>Run <code>python icu.py --download</code> from the project folder, then select a JSON file from <code>icu-data</code>. Data stays on your device.</p>
+<input id="importFile" aria-label="Open recording" type="file" accept=".json">
+<aside id="status" role="status">No recording loaded. Use only de-identified research files.</aside>
+<div id="trace" hidden><label>Channel<select id="channel"></select></label>
+<div class="plot"><svg id="wave" viewBox="0 0 940 235" aria-label="Recording trace"></svg></div>
+<div class="row"><button id="run">Play</button><input id="position" type="range" min="0" aria-label="Window start"><output id="offset"></output></div>
+<p id="stats"></p></div></section>
+<p>Barcelona shows minute medians. Challenge shows the five minutes before the alarm. Labels come from the source header. No clinical predictions are made.</p>
+<a href="https://physionet.org/content/barcelona-sicu-signals/1.0.0/">Barcelona SICU</a> · <a href="https://physionet.org/content/challenge-2015/1.0.0/">PhysioNet Challenge 2015</a></div>
+</main><script src="engine.js"></script><script src="app.js"></script><script src="viewer.js"></script></html>

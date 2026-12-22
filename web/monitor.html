@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MPM · Live simulation</title>
+<link rel="stylesheet" href="monitor.css">
+</head><body>
+<header><b>MPM <span>/</span> BEDSIDE</b><small>SIMULATION ONLY · NO PATIENT CONNECTION</small><nav><a href="index.html#icu">Recordings</a><a href="forecasts.html">Forecast study</a></nav></header>
+<main>
+<div class="bar">
+<label>Simulated patient<select id="bed"></select></label>
+<label>Course<select id="course"><option value="steady">Steady</option><option value="drift">Gradual change</option><option value="step">Sudden change</option><option value="gap">SpO₂ signal loss</option></select></label>
+<label>Simulation speed<select id="speed"><option value="1">1× real time</option><option value="60" selected>60× · 1 min/sec</option><option value="300">300× · 5 min/sec</option></select></label>
+<button id="pause">Pause</button><button id="step">+1 min</button><button id="restart">Restart course</button><button id="settings">Clinician settings</button>
+</div>
+<div class="strip"><strong id="condition"></strong><span id="state"></span><time id="clock"></time></div>
+<div id="notes" hidden></div>
+<div class="grid">
+<section class="scope"><div class="heading"><b>Live waveforms</b><small>Illustrative · 6 s sweep</small></div><div id="waves"></div></section>
+<section><div class="heading"><b>Baseline comparison</b><small id="source"></small></div>
+<div class="scroll"><table><thead><tr><th>Signal</th><th>Now</th><th>Fixed</th><th>6 h</th><th>20 min</th></tr></thead><tbody id="refs"></tbody></table></div>
+<div id="status" role="status"></div>
+<p>Each column shows the reference and the current difference. Amber marks a simulation flag. A dash means no reading.</p></section>
+</div>
+<div class="grid lower">
+<section><div class="heading"><b>Baseline history</b><select id="signal" aria-label="History signal"></select></div>
+<div class="legend"><span>Observed</span><span>Fixed</span><span>6 h</span><span>20 min</span></div>
+<canvas id="history" aria-label="History for the selected signal"></canvas><small id="span"></small></section>
+<section><div class="heading"><b>Review log</b><button id="export">Export CSV</button></div><div id="events"></div></section>
+</div>
+<footer>Nine hours of synthetic history preload the six-hour window and three-hour chart. Values update once per simulated minute. Traces animate at display speed. No clinical alarm decisions or real sensor inputs.</footer>
+</main>
+<dialog id="editor"><form id="form">
+<div class="heading"><b>Clinician settings</b><button type="button" id="cancel">Close</button></div>
+<p>Optional settings for this simulated patient. Use fictional information only. Changes last until you reload the page.</p>
+<label>Patient condition<input id="diagnosis" maxlength="85" placeholder="Example: Cardiac surgery recovery"></label>
+<label>Context or treatment notes<textarea id="note" maxlength="300" rows="2"></textarea></label>
+<p>Condition and notes are displayed for context. Only numbers affect the fixed comparison. The rolling references always continue.</p>
+<div id="fields"></div>
+<p>Blank fields use the first 20-minute mean and demo tolerance shown. Tolerance is the absolute distance from the fixed reference that triggers a review flag.</p>
+<div class="bar"><button type="button" id="clear">Use defaults</button><button type="submit" id="save">Apply settings</button></div>
+</form></dialog>
+<script src="baselines.js"></script><script src="monitor.js"></script></body></html>

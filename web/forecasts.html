@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MPM · Forecast evaluation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193846;background:#f1f5f6;font:15px/1.5 system-ui}header{background:#102d3b;color:#fff;padding:16px 5%;display:flex;flex-wrap:wrap;align-items:center;gap:20px}header b{color:#78e1cc;letter-spacing:.12em;margin-right:auto}header a{color:#fff}main{max-width:1190px;margin:auto;padding:26px 20px}h1{font-size:clamp(26px,4vw,36px);letter-spacing:-.04em;margin:0}h2{font-size:18px;margin:0}p{margin:6px 0 14px;color:#466573}section{background:white;border:1px solid #d7e4e7;border-radius:14px;margin:14px 0;padding:20px}.row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}label{flex:1;min-width:155px;color:#476474;font-size:13px}select,button{width:100%;display:block;padding:10px;background:#f8fbfb;border:1px solid #cad9df;font:15px system-ui;border-radius:8px;color:#163442;cursor:pointer}button{width:auto;background:#086b68;color:white}input{flex:1;accent-color:#00796e;min-width:140px}.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}.facts div{background:#eef6f6;padding:12px;border-radius:8px;color:#466573}.facts b{display:block;font-size:24px;color:#123e46;font-variant-numeric:tabular-nums}.wide{overflow:auto}svg,table{width:100%;min-width:680px}table{border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:9px;border-bottom:1px solid #dfebef}td:first-child,th:first-child{text-align:left}.best{background:#daf5ec;color:#086250;font-weight:700}small{color:#496775}aside{padding:15px;background:#fff3dc;border-radius:10px}a{color:#046e68} @media(max-width:650px){.facts{grid-template-columns:1fr 1fr}section{padding:13px}main{padding:14px}}
+</style></head>
+<body><header><b>MPM　 /　 RESEARCH</b><a href="monitor.html">Live monitor</a><a href="index.html#icu">ICU recordings</a><a href="index.html">Simulator</a></header>
+<main><h1>Five-minute forecasts</h1><p>Barcelona surgical ICU · Retrospective evaluation · Not for patient care</p>
+<aside id="empty">Run <b>Load-ICU.cmd</b> to generate the study, then reload this page.</aside>
+<div id="content" hidden>
+<section><div class="row">
+<label>Held-out recording<select id="case"></select></label>
+<label>Measurement<select id="metric"></select></label>
+<label>Forecast method<select id="method"></select></label>
+</div>
+<div class="facts"><div>Latest observed<b id="latest"></b></div><div>Forecast<b id="prediction"></b></div><div>Actual at target<b id="actual"></b></div><div>Absolute error<b id="error"></b></div></div>
+<div class="row"><b style="color:#00796e">━ Observed</b><b style="color:#7e52be">┄ Forecast</b><small id="unit"></small></div>
+<div class="wide"><svg id="chart" viewBox="0 0 980 225" role="img" aria-label="Actual and predicted values by target minute"></svg></div>
+<div class="row"><button id="play">Play</button><input type="range" id="cursor" min="0" value="0" aria-label="Forecast origin"><output id="minute"></output></div>
+<p id="explain"></p><small id="detail"></small>
+</section>
+<section>
+<div class="row"><h2 style="margin-right:auto">Changes to review</h2><button id="nextChange">Next change</button></div>
+<p id="changeSummary"></p>
+<div class="row"><label>Five-minute changes outside the recent range<select id="changes"></select></label></div>
+<p id="changeDetail" aria-live="polite"></p>
+<small>At the target minute, compare the new five-minute change with the largest absolute five-minute change inside the preceding 20-minute input window. Consecutive flags share a review entry. This exploratory rule has no clinical labels or severity interpretation.</small>
+</section>
+<section><div class="row"><h2 style="margin-right:auto">Mean absolute error</h2><button id="csv">Export all forecasts</button></div>
+<p id="scope"></p><div class="wide"><table id="scores"></table></div>
+<p id="finding"></p><small>Green marks the lowest error per column. Overlapping windows share observations. These recordings cannot establish how often an alarm would be missed or unnecessary.</small></section>
+<aside>Each model learns from other recordings. No patient identifiers, treatment details or clinical outcomes are used. The timeline shows the entire replay for review. The models only see the prior 20 minutes at each forecast origin.</aside>
+<p><a href="https://physionet.org/content/barcelona-sicu-signals/1.0.0/">Hospital Clínic de Barcelona · PhysioNet v1.0.0</a> · CC BY 4.0 · Minute medians and forecasts derived locally.</p>
+</div></main><script src="../icu-data/forecast.js"></script><script src="study.js"></script></body></html>
